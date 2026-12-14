@@ -73,6 +73,18 @@
       "automerge": false
     }
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Images pinned in scripts under a '# renovate: datasource=... depName=...' comment, such as the teddyCloud release of the end-to-end check",
+      "managerFilePatterns": [
+        "/(^|/)scripts/.+\\.py$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n[A-Z_]+\\s*=\\s*\"[^\"]+:(?<currentValue>[^\"@]+)\""
+      ]
+    }
+  ],
   "pip-compile": {
     "managerFilePatterns": [
       "/(^|/)requirements\\.txt$/"

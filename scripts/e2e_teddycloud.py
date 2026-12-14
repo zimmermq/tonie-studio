@@ -5,8 +5,8 @@ The unit tests talk to tests/fake_teddycloud.py, which keeps teddyCloud's
 rules but not its HTTP server. Bugs in how requests reach teddyCloud - an
 upload body split so that teddyCloud ends the file early, a form encoded the
 way the fake accepts and the server does not - only show against the real
-thing. This script starts teddyCloud 0.7.0 in a container and the app on the
-host, walks the app's pages the way a browser does, and after every flow:
+thing. This script starts the teddyCloud release pinned in IMAGE in a
+container and the app on the host, walks the app's pages the way a browser does, and after every flow:
 
 - reads teddyCloud's log for "Json parse error", "runtime error", ERROR lines
   (a listing of a folder that does not exist is one), and every upload that
@@ -160,7 +160,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from tonie_studio.album import album_id  # noqa: E402
 from tonie_studio.teddycloud import TeddyCloudClient  # noqa: E402
 
-IMAGE = "ghcr.io/toniebox-reverse-engineering/teddycloud:0.7.0"
+# The release the check runs against; keep it on the one the boxes use, so a
+# green run covers what production serves. Renovate raises it with every
+# teddyCloud release.
+# renovate: datasource=docker depName=ghcr.io/toniebox-reverse-engineering/teddycloud
+IMAGE = "ghcr.io/toniebox-reverse-engineering/teddycloud:0.7.1"
 STANDIN_IMAGE = "python:3.14-slim"
 CONTAINER = "tc-e2e"
 STANDIN = "tc-e2e-standin"
