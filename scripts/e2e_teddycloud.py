@@ -1785,7 +1785,11 @@ class Run:
         if self.tc.setting("tonie_json.cache_preload") != "false":
             raise FlowFailed("tonie_json.cache_preload is on: teddyCloud would fetch every "
                              "picture of the catalogue from the internet")
-        self.tc.configure(tonie_json__cache_images="true")
+        # The "hosted" picture comes from the stand-in, which sits on a private
+        # Docker network. teddyCloud refuses to download from private
+        # addresses unless core.allowPrivateFetch is on (off by default as an
+        # SSRF guard), so this flow allows it while it runs.
+        self.tc.configure(tonie_json__cache_images="true", core__allowPrivateFetch="true")
         try:
             picture_url = f"http://{STANDIN_HOST}/files/e2e-pic.jpg"
             pic_bytes = self.media.cover2.read_bytes()
@@ -1840,7 +1844,7 @@ class Run:
             self.print_sheet(result, [hosted])
             self.state["cached_ruid"] = sticker
         finally:
-            self.tc.configure(tonie_json__cache_images="false")
+            self.tc.configure(tonie_json__cache_images="false", core__allowPrivateFetch="false")
         return [("TCLOG", r"web\.c.*(Unknown protocol|Failed to parse URL)"),
                 ("TCLOG", r"Failed to fetch, redirecting instead")]
 
