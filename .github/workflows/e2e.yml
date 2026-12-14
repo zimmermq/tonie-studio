@@ -3,9 +3,15 @@ name: End-to-end check against teddyCloud
 # Runs the app against a real teddyCloud in Docker (scripts/e2e_teddycloud.py)
 # and checks what it really wrote there: the unit tests talk to a stand-in,
 # which can behave differently from the real server. Too slow for every push,
-# so it runs when started by hand and once a week when main has moved since
-# the last successful run.
+# so it runs when started by hand, once a week when main has moved since the
+# last successful run, and on pull requests that change the teddyCloud release
+# it runs against (Renovate's bump of IMAGE): Renovate merges those only once
+# this check is green, so a release that breaks the app stays an open PR.
 on:
+  pull_request:
+    paths:
+      - 'scripts/e2e_teddycloud.py'
+      - '.github/workflows/e2e.yml'
   workflow_dispatch:
     inputs:
       modes:
