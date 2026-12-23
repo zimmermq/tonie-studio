@@ -130,16 +130,18 @@ for a private repository is kept only until the repository has been read.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install --require-hashes -r requirements.txt
-.venv/bin/pip install pytest httpx2
+.venv/bin/pip install --require-hashes -r requirements.txt -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 uvx ruff check src tests
 for test in tests/js/*.test.mjs; do node "$test"; done   # needs Node 22
 ```
 
 Dependencies are listed in `requirements.in`; `requirements.txt` is the lock built from it, with
-every package's hashes. After changing `requirements.in`, lock again with
-`uv pip compile requirements.in --generate-hashes --python-version=3.15 --universal --output-file=requirements.txt`.
+every package's hashes. The test tools are in `requirements-dev.in`, locked to
+`requirements-dev.txt` under the app's lock as a constraint, so a package both need resolves to
+the same version. After changing either `.in` file, lock again, the app first:
+`uv pip compile requirements.in --generate-hashes --python-version=3.15 --universal --output-file=requirements.txt`
+and `uv pip compile requirements-dev.in --generate-hashes --python-version=3.15 --universal --output-file=requirements-dev.txt`.
 Keep the `=` forms and the long `--output-file`: Renovate re-reads this command from the lock's
 header and skips the whole file when an option is written as `--python-version 3.15` or `-o`.
 
