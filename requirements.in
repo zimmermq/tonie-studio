@@ -4,6 +4,6 @@ fastapi==0.168.4
 uvicorn==0.58.0
 Jinja2==3.1.6
 python-multipart==0.0.37
-reportlab==5.0.1
+reportlab==5.2.0
 pillow==13.0.0
 brotlicffi==1.2.1.0
