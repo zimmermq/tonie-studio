@@ -139,7 +139,9 @@ for test in tests/js/*.test.mjs; do node "$test"; done   # needs Node 22
 
 Dependencies are listed in `requirements.in`; `requirements.txt` is the lock built from it, with
 every package's hashes. After changing `requirements.in`, lock again with
-`uv pip compile requirements.in --generate-hashes --python-version 3.15 --universal -o requirements.txt`.
+`uv pip compile requirements.in --generate-hashes --python-version=3.15 --universal --output-file=requirements.txt`.
+Keep the `=` forms and the long `--output-file`: Renovate re-reads this command from the lock's
+header and skips the whole file when an option is written as `--python-version 3.15` or `-o`.
 
 The unit tests talk to a stand-in for teddyCloud, and a stand-in can behave differently from the
 real server. `scripts/e2e_teddycloud.py` runs the app against a real teddyCloud in Docker, with
