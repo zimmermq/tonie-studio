@@ -167,7 +167,7 @@ from tonie_studio.teddycloud import TeddyCloudClient  # noqa: E402
 IMAGE = "ghcr.io/toniebox-reverse-engineering/teddycloud:0.7.1"
 # Runs only the stand-in's small HTTP server, so any current Python will do.
 # renovate: datasource=docker depName=python
-STANDIN_IMAGE = "python:3.14-slim"
+STANDIN_IMAGE = "python:3.15-slim"
 CONTAINER = "tc-e2e"
 STANDIN = "tc-e2e-standin"
 NETWORK = "tc-e2e-net"
