@@ -321,9 +321,9 @@ click==8.5.1 \
     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
     # via uvicorn
-fastapi==0.170.9 \
-    --hash=sha256:b2bf329442b4689cc48d9f9661fb233836406e737cba69be08b014ed57e137ec \
-    --hash=sha256:c1297aecff12d940a4aa9f0ca5225718f728dc5dea6302b6e2a9b09d72ea7ad7
+fastapi==0.170.10 \
+    --hash=sha256:540e7531caed306c8771d81e4c39a066b6be36acfaf2ccfdc9aa5bc69e42f30c \
+    --hash=sha256:eb0d3968a3666e4116bc833eecbec9c677578772282837747a0558f134e54f7b
     # via -r requirements.in
 h11==0.16.0 \
     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \
